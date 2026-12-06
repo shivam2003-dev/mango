@@ -220,13 +220,13 @@ p { text-wrap: pretty; }
 @keyframes pop { from { opacity: 0; scale: .6; } to { opacity: 1; scale: 1; } }
 
 /* load sequence: art pops in, copy rises */
-.js .hero-mango, .js .hero-mango-small, .js .hero-seal { opacity: 0; }
-.js .is-loaded .hero-mango { animation: pop 1.2s var(--ease) .15s both; }
-.js .is-loaded .hero-mango-small { animation: pop 1s var(--ease) .55s both; }
-.js .is-loaded .hero-seal { animation: pop 1s var(--ease) .7s both; }
+.fx .hero-mango, .fx .hero-mango-small, .fx .hero-seal { opacity: 0; }
+.fx .is-loaded .hero-mango { animation: pop 1.2s var(--ease) .15s both; }
+.fx .is-loaded .hero-mango-small { animation: pop 1s var(--ease) .55s both; }
+.fx .is-loaded .hero-seal { animation: pop 1s var(--ease) .7s both; }
 
-.js .load { opacity: 0; transform: translateY(24px); }
-.js .is-loaded .load {
+.fx .load { opacity: 0; transform: translateY(24px); }
+.fx .is-loaded .load {
   opacity: 1;
   transform: none;
   transition: opacity .9s ease, transform .9s var(--ease);
@@ -237,21 +237,21 @@ p { text-wrap: pretty; }
 
 .w { display: inline-block; overflow: hidden; vertical-align: bottom; padding: .06em 0 .16em; margin: -.06em 0 -.16em; }
 .wi { display: inline-block; }
-.js .wi { transform: translateY(112%); transition: transform 1s var(--ease); transition-delay: calc(var(--i) * 42ms); }
-.js .is-in .wi { transform: none; }
+.fx .wi { transform: translateY(112%); transition: transform 1s var(--ease); transition-delay: calc(var(--i) * 42ms); }
+.fx .is-in .wi { transform: none; }
 
 /* ---------- scroll reveals ---------- */
 
-.js [data-reveal] {
+.fx [data-reveal] {
   opacity: 0;
   transform: translateY(28px);
   transition: opacity .9s ease, transform .9s var(--ease);
   transition-delay: calc(var(--d, 0) * 90ms);
 }
-.js [data-reveal].is-in { opacity: 1; transform: none; }
+.fx [data-reveal].is-in { opacity: 1; transform: none; }
 
-.js .arch svg { transform: scale(1.3); transition: transform 1.8s var(--ease); }
-.js .arch.is-in svg { transform: none; }
+.fx .arch svg { transform: scale(1.3); transition: transform 1.8s var(--ease); }
+.fx .arch.is-in svg { transform: none; }
 
 /* ---------- marquee ---------- */
 
@@ -447,13 +447,13 @@ p { text-wrap: pretty; }
 
 .step-num { font-family: var(--serif); font-style: italic; font-size: 44px; line-height: 1; color: var(--mango); }
 
-.js .step-num, .js .step h3, .js .step p { opacity: .35; transition: opacity .6s ease, transform .6s var(--ease); }
-.js .step-num { transform: translateY(8px); }
-.js .step.is-on .step-num, .js .step.is-on h3, .js .step.is-on p { opacity: 1; transform: none; }
+.fx .step-num, .fx .step h3, .fx .step p { opacity: .35; transition: opacity .6s ease, transform .6s var(--ease); }
+.fx .step-num { transform: translateY(8px); }
+.fx .step.is-on .step-num, .fx .step.is-on h3, .fx .step.is-on p { opacity: 1; transform: none; }
 
 .step-bar { position: absolute; inset: 0 0 auto 0; height: 4px; background: rgba(244, 239, 226, .08); }
 .step-bar span { display: block; height: 100%; background: var(--mango); transform: scaleX(var(--fill, 1)); transform-origin: left; }
-.js .step-bar span { transform: scaleX(var(--fill, 0)); }
+.fx .step-bar span { transform: scaleX(var(--fill, 0)); }
 
 .trade { padding-top: 24px; }
 .trade > div { display: flex; flex-direction: column; gap: 16px; }
@@ -540,6 +540,62 @@ p { text-wrap: pretty; }
 }
 .footer-brand { font-family: var(--serif); font-weight: 600; font-size: 22px; color: var(--cream); }
 
+/* ---------- animation switch ---------- */
+
+.fx-toggle {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 16px 0 10px;
+  border: 1px solid rgba(244, 239, 226, .3);
+  border-radius: 999px;
+  background: var(--forest-2);
+  color: var(--cream);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, .6);
+}
+.fx-track { width: 38px; height: 22px; border-radius: 999px; background: rgba(244, 239, 226, .22); padding: 3px; transition: background-color .25s ease; }
+.fx-knob { display: block; width: 16px; height: 16px; border-radius: 50%; background: var(--cream); transition: transform .25s var(--ease); }
+.fx-toggle[aria-checked="true"] .fx-track { background: var(--mango); }
+.fx-toggle[aria-checked="true"] .fx-knob { transform: translateX(16px); background: var(--forest); }
+
+/* ---------- standard mode: only the motion in the design mockup ---------- */
+/* floating mangoes, spinning GI seal, glow, marquee, hero rise, button and card hover */
+
+html:not(.fx) { scroll-behavior: auto; }
+html:not(.fx) .journey,
+html:not(.fx) .wave-clip,
+html:not(.fx) .fx-only,
+html:not(.fx) .step-bar { display: none; }
+
+html:not(.fx) .site-header { position: absolute; }
+html:not(.fx) .hero-copy { animation: rise .9s ease both; }
+html:not(.fx) .marquee { border-bottom: 1px solid rgba(244, 239, 226, .16); }
+html:not(.fx) .marquee-track { animation: marquee 32s linear infinite; }
+html:not(.fx) .leaf,
+html:not(.fx) .carton-seal .spin { animation: none; }
+
+html:not(.fx) .btn:hover { box-shadow: none; }
+html:not(.fx) .btn:hover svg,
+html:not(.fx) .brand:hover svg,
+html:not(.fx) .market:hover svg { transform: none; }
+html:not(.fx) .nav a { background: none; }
+html:not(.fx) .nav a.is-current:not(:hover) { color: var(--cream); }
+html:not(.fx) .chips span:hover { background: transparent; border-color: rgba(244, 239, 226, .3); color: inherit; }
+html:not(.fx) .variety:hover { box-shadow: none; transform: translateY(-6px); }
+html:not(.fx) .market.is-in:hover { transform: none; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
 /* ---------- small screens ---------- */
 
 @media (max-width: 760px) {
@@ -573,13 +629,14 @@ p { text-wrap: pretty; }
   .export { padding: 80px 0; }
   .enquiry { padding-top: 80px; padding-bottom: 80px; gap: 40px; }
   .marquee-track { font-size: 21px; }
+  .fx-toggle { right: 12px; bottom: 12px; font-size: 13px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .js .wi, .js [data-reveal], .js .load { opacity: 1; transform: none; }
-  .js .arch svg { transform: none; }
-  .js .hero-mango, .js .hero-mango-small, .js .hero-seal { opacity: 1; }
-  .js .step-num, .js .step h3, .js .step p { opacity: 1; transform: none; }
+  .fx .wi, .fx [data-reveal], .fx .load { opacity: 1; transform: none; }
+  .fx .arch svg { transform: none; }
+  .fx .hero-mango, .fx .hero-mango-small, .fx .hero-seal { opacity: 1; }
+  .fx .step-num, .fx .step h3, .fx .step p { opacity: 1; transform: none; }
 }

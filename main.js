@@ -4,6 +4,8 @@
   const CONTACT = { email: '', whatsapp: '' };
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const root = document.documentElement;
+  let fx = root.classList.contains('fx'); // extra animation, switched by the toggle
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -217,7 +219,7 @@
   if (!reduced && matchMedia('(hover: hover)').matches) {
     $$('.tilt').forEach((card) => {
       card.addEventListener('pointermove', (e) => {
-        if (!card.classList.contains('is-in')) return;
+        if (!fx || !card.classList.contains('is-in')) return;
         const r = card.getBoundingClientRect();
         const x = (e.clientX - r.left) / r.width - 0.5;
         const y = (e.clientY - r.top) / r.height - 0.5;
@@ -241,6 +243,7 @@
     velocity += (scrollY - prevY - velocity) * 0.2;
     prevY = scrollY;
 
+    if (!fx) return void requestAnimationFrame(frame); // standard mode runs on CSS alone
     stage += (stageTarget() - stage) * k;
 
     paintHeader();
@@ -258,6 +261,41 @@
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
+
+  /* ---------- the animation switch ---------- */
+
+  const toggle = $('#fxToggle');
+  toggle.setAttribute('aria-checked', String(fx));
+
+  toggle.addEventListener('click', () => {
+    // keep the reader on the same section while the season story appears or disappears
+    const at = document.elementFromPoint(innerWidth / 2, innerHeight / 2);
+    let anchor = at && at.closest('main > section, main > div, footer');
+    if (anchor && anchor.id === 'season') anchor = $('#mango');
+    const before = anchor ? anchor.getBoundingClientRect().top : 0;
+
+    fx = !fx;
+    root.classList.toggle('fx', fx);
+    toggle.setAttribute('aria-checked', String(fx));
+    try { localStorage.setItem('anga-fx', fx ? '1' : '0'); } catch (e) {}
+
+    if (fx) {
+      stage = stageTarget();
+    } else {
+      header.classList.remove('is-stuck', 'is-hidden');
+      track.style.transform = '';
+      [...depthEls, ...layers].forEach(({ el }) => { el.style.transform = ''; });
+      $$('.tilt').forEach((card) => { card.style.transform = ''; });
+    }
+
+    if (anchor) {
+      const prev = root.style.scrollBehavior;
+      root.style.scrollBehavior = 'auto';
+      scrollBy(0, anchor.getBoundingClientRect().top - before);
+      root.style.scrollBehavior = prev;
+      sy = prevY = lastY = scrollY;
+    }
+  });
 
   /* ---------- contact details and enquiry form ---------- */
 

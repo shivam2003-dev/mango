@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Manrope:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="styles.css">
-<script>document.documentElement.classList.add('js')</script>
+<script>try{if(localStorage.getItem('anga-fx')==='1')document.documentElement.classList.add('fx')}catch(e){}</script>
 </head>
 <body>
 
@@ -45,7 +45,7 @@
       <span>Anga Orchards</span>
     </a>
     <nav class="nav" aria-label="Main">
-      <a href="#season">The season</a>
+      <a class="fx-only" href="#season">The season</a>
       <a href="#mango">The mango</a>
       <a href="#orchard">Our orchard</a>
       <a href="#export">India and export</a>
@@ -382,6 +382,11 @@
     <span>© 2026 <span class="todo">[LEGAL ENTITY NAME]</span></span>
   </div>
 </footer>
+
+<button class="fx-toggle" id="fxToggle" type="button" role="switch" aria-checked="false">
+  <span class="fx-track" aria-hidden="true"><span class="fx-knob"></span></span>
+  Extra animation
+</button>
 
 <script src="main.js"></script>
 </body>
