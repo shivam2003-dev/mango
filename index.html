@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aam: one mango summer, April to August</title>
+<meta name="description" content="Scroll through one Indian mango season, from the first raw kairi in April to the last Chausa in August.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@300..700&family=Rozha+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="wordmark" href="#top">Aam</a>
+  <nav aria-label="Sections">
+    <a href="#ripening">Ripening</a>
+    <a href="#varieties">Varieties</a>
+    <a href="#eating">Eating</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="journey" id="journey">
+    <div class="stage" aria-hidden="true">
+      <div class="aam" id="aam">आम</div>
+      <div class="mango-drop">
+        <div class="mango-tilt" id="tilt">
+          <svg class="mango" id="mango" viewBox="0 0 400 520" role="img">
+            <defs>
+              <radialGradient id="skin" cx="38%" cy="32%" r="80%">
+                <stop offset="0" style="stop-color:var(--skin-a)"/>
+                <stop offset="1" style="stop-color:var(--skin-b)"/>
+              </radialGradient>
+              <radialGradient id="blush" cx="72%" cy="30%" r="55%">
+                <stop offset="0" stop-color="#D8341F"/>
+                <stop offset="1" stop-color="#D8341F" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="pulp" cx="50%" cy="52%" r="62%">
+                <stop offset="0" stop-color="#FFE98A"/>
+                <stop offset=".7" stop-color="#FFC233"/>
+                <stop offset="1" stop-color="#FF9D12"/>
+              </radialGradient>
+              <path id="body" d="M200 70 C290 60 366 140 360 250 C354 350 300 440 215 462 C185 470 150 462 130 440 C70 380 40 290 62 200 C80 125 135 76 200 70Z"/>
+              <clipPath id="bodyClip"><use href="#body"/></clipPath>
+              <clipPath id="cutClip"><rect id="cutRect" x="0" y="0" width="0" height="520"/></clipPath>
+            </defs>
+
+            <g class="swing">
+              <path class="stalk" d="M205 0 C203 26 207 48 205 74" fill="none" stroke="#5A4A1E" stroke-width="7" stroke-linecap="round"/>
+              <g class="leaf">
+                <path d="M205 44 C248 2 318 8 348 36 C312 70 246 72 205 44Z" fill="#2F7D3A"/>
+                <path d="M205 44 C250 34 300 32 348 36" fill="none" stroke="#1E5A29" stroke-width="3" stroke-linecap="round"/>
+              </g>
+
+              <use href="#body" fill="url(#skin)"/>
+              <use href="#body" fill="url(#blush)" style="opacity:var(--blush)"/>
+              <g clip-path="url(#bodyClip)">
+                <ellipse cx="150" cy="170" rx="46" ry="84" fill="#fff" opacity=".22" transform="rotate(24 150 170)"/>
+                <g fill="#3B2A08" opacity=".22">
+                  <circle cx="250" cy="330" r="2.6"/><circle cx="282" cy="296" r="2"/>
+                  <circle cx="226" cy="382" r="2.2"/><circle cx="296" cy="352" r="1.8"/>
+                  <circle cx="178" cy="404" r="2"/><circle cx="262" cy="404" r="2.4"/>
+                  <circle cx="302" cy="232" r="1.8"/><circle cx="132" cy="352" r="2"/>
+                </g>
+              </g>
+
+              <g clip-path="url(#cutClip)">
+                <use href="#body" fill="url(#pulp)"/>
+                <g clip-path="url(#bodyClip)">
+                  <use href="#body" fill="none" stroke="#F0700A" stroke-width="16"/>
+                  <use href="#body" fill="none" stroke="#FFF0B0" stroke-width="3" transform="translate(205 266) scale(.95) translate(-205 -266)" opacity=".8"/>
+                </g>
+                <ellipse cx="204" cy="272" rx="58" ry="118" fill="#F3CB6B" stroke="#DB972B" stroke-width="3" transform="rotate(-4 204 272)"/>
+                <g fill="none" stroke="#DB972B" stroke-width="2" stroke-linecap="round" opacity=".7">
+                  <path d="M188 190 C180 250 182 300 192 356"/>
+                  <path d="M206 176 C202 240 204 310 208 372"/>
+                  <path d="M224 196 C230 250 228 300 222 350"/>
+                </g>
+              </g>
+              <line id="knife" x1="0" y1="50" x2="0" y2="490" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity="0"/>
+              <circle class="drip" id="drip" cx="204" cy="466" r="7" fill="#FFB21C"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="panels">
+      <div class="panel hero">
+        <h1>
+          <span class="line"><span>Every mango</span></span>
+          <span class="line"><span>starts out sour.</span></span>
+        </h1>
+        <p class="lede">Scroll through one summer, from the first raw kairi in April to the last Chausa in August.</p>
+        <a class="scroll-cue" href="#ripening">Watch it ripen</a>
+      </div>
+
+      <div class="panel" id="ripening">
+        <p class="month">April</p>
+        <h2>Raw and sharp</h2>
+        <p>This is kairi. Hard, green and sour enough to make your jaw ache. Slice it with salt and red chilli, or boil it down into aam panna for the first hot afternoon.</p>
+      </div>
+
+      <div class="panel">
+        <p class="month">May</p>
+        <h2>Turning</h2>
+        <p>The shoulders fill out and yellow creeps down from the stalk as starch becomes sugar. Keep it in a crate lined with newspaper. Not in the fridge.</p>
+      </div>
+
+      <div class="panel">
+        <p class="month">June</p>
+        <h2>Ripe</h2>
+        <p>It gives a little under your thumb and you can smell it from across the room. You have about four days. Cancel something.</p>
+      </div>
+
+      <div class="panel">
+        <p class="month">That evening</p>
+        <h2>Cut it open</h2>
+        <p>Slice a cheek off either side of the stone, score each one in a grid and push it inside out. The stone belongs to whoever did the cutting.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="varieties" id="varieties">
+    <div class="wrap">
+      <h2>Eight mangoes, five months</h2>
+      <p class="intro">No single variety lasts the summer. The season moves north as the heat does, and each mango gets a few weeks. Pick one to see when to look for it.</p>
+
+      <div class="season">
+        <div class="chart" id="chart">
+          <div class="months" aria-hidden="true">
+            <span></span>
+            <div><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span></div>
+          </div>
+          <div class="rows" id="rows" role="listbox" aria-label="Mango varieties"></div>
+        </div>
+
+        <aside class="detail" aria-live="polite">
+          <svg class="mini" viewBox="0 0 400 520" aria-hidden="true">
+            <g id="miniShape">
+              <path d="M205 34 C203 48 207 60 205 74" fill="none" stroke="#B9A465" stroke-width="7" stroke-linecap="round"/>
+              <path id="miniSkin" d="M200 70 C290 60 366 140 360 250 C354 350 300 440 215 462 C185 470 150 462 130 440 C70 380 40 290 62 200 C80 125 135 76 200 70Z"/>
+              <ellipse cx="150" cy="170" rx="42" ry="80" fill="#fff" opacity=".22" transform="rotate(24 150 170)"/>
+            </g>
+          </svg>
+          <div class="detail-text" id="detailText">
+            <h3 id="dName"></h3>
+            <dl>
+              <div><dt>Grown in</dt><dd id="dRegion"></dd></div>
+              <div><dt>In season</dt><dd id="dSeason"></dd></div>
+              <div><dt>Tastes like</dt><dd id="dTaste"></dd></div>
+            </dl>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="eating" id="eating">
+    <div class="wrap">
+      <h2>What to do with them</h2>
+      <p class="intro">Mostly, eat them over the sink. Failing that:</p>
+    </div>
+    <div class="marquee" data-dir="1"><div class="track"></div></div>
+    <div class="marquee" data-dir="-1"><div class="track"></div></div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <p class="foot-big">See you in April.</p>
+  <p>Season months are typical for India and shift a little each year with the heat and the monsoon.</p>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
