@@ -1,6 +1,8 @@
 # Anga Orchards
 
-Website for Anga Orchards, grower and exporter of Jardalu and Dudhiya Malda mangoes from Bhagalpur, Bihar.
+Website for Anga Orchards, grower of Jardalu and Dudhiya Malda mangoes in Bhagalpur, Bihar, supplying buyers in India and overseas.
+
+Live: https://shivam2003-dev.github.io/mango/
 
 Plain HTML, CSS and JavaScript. No build step and no dependencies.
 
@@ -24,3 +26,4 @@ python3 -m http.server 8000
 - `styles.css` holds the design tokens, layout and looping animations
 - `main.js` drives the scroll and pointer motion, the marquee and the enquiry form
 - `favicon.svg` is the logo mark on the app-icon tile
+- `assets/anga-orchards-logo.png` is the logo sheet

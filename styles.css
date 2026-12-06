@@ -260,6 +260,67 @@ p { text-wrap: pretty; }
 .marquee-set { display: flex; gap: 48px; padding-right: 48px; }
 .marquee-set i { font-style: normal; color: var(--mango); }
 
+/* ---------- season journey: a pinned mango ripens as the page scrolls ---------- */
+
+.journey {
+  --j-bg: var(--forest);
+  --j-ink: var(--cream);
+  --skin-a: #FFE98A;
+  --skin-b: #EE8A1E;
+  position: relative;
+  background: var(--j-bg);
+  color: var(--j-ink);
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: grid;
+  place-items: center;
+  padding-left: 50%;
+  overflow: hidden;
+}
+
+.ghost {
+  position: absolute;
+  left: 75%;
+  top: 50%;
+  translate: -50% -50%;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(120px, 21vw, 340px);
+  line-height: 1;
+  white-space: nowrap;
+  color: color-mix(in srgb, var(--j-ink) 8%, transparent);
+  user-select: none;
+  will-change: transform;
+}
+
+.j-mango { position: relative; will-change: transform; }
+.j-mango svg { display: block; height: min(62svh, 520px); width: auto; overflow: visible; filter: drop-shadow(0 34px 40px rgba(0, 0, 0, .28)); }
+.j-swing { transform-origin: 214px -24px; animation: sway 5.5s ease-in-out infinite alternate; }
+@keyframes sway { from { transform: rotate(-2.4deg); } to { transform: rotate(2.4deg); } }
+
+.panels { position: relative; margin-top: -100svh; }
+
+.panel {
+  width: 50%;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 96px var(--pad) 96px max(var(--pad), calc((100vw - 1240px) / 2 + var(--pad)));
+  will-change: opacity, transform;
+}
+.panel p { max-width: 36ch; font-size: 19px; opacity: .82; }
+.panel .when { font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; opacity: .7; }
+
+.wave-clip.on-cream { background: var(--cream); }
+
 /* ---------- wave dividers, after the stroke in the logo mark ---------- */
 
 .wave-clip { overflow: hidden; line-height: 0; }
@@ -348,6 +409,23 @@ p { text-wrap: pretty; }
 
 .export { background: var(--forest-2); padding: 110px 0; }
 .export-head { display: flex; flex-direction: column; gap: 18px; max-width: 760px; }
+
+.markets { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 20px; }
+.market {
+  padding: 32px;
+  border-radius: 20px;
+  background: var(--mango);
+  color: var(--forest);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.market.is-in { transition: opacity .9s ease, transform .45s var(--ease); }
+.market.is-in:hover { transform: translateY(-6px); }
+.market h3 { font-family: var(--serif); font-weight: 600; font-size: 32px; letter-spacing: -.01em; line-height: 1.1; }
+.market p { max-width: 44ch; }
+.market svg { transition: transform .6s var(--ease); }
+.market:hover svg { transform: translateX(8px) rotate(-6deg); }
 
 .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 20px; }
 
@@ -478,6 +556,12 @@ p { text-wrap: pretty; }
   .hero-mango svg { width: min(300px, 74%); }
   .hero-seal { width: 112px; }
   .hero-mango-small { width: 84px; }
+
+  .stage { padding-left: 0; place-items: start center; padding-top: 13svh; }
+  .ghost { left: 50%; top: 34%; font-size: 34vw; }
+  .j-mango svg { height: 40svh; }
+  .panel { width: 100%; justify-content: flex-end; padding: 58svh var(--pad) 8svh; gap: 12px; }
+  .panel p { font-size: 17px; }
 
   .mango { padding: 60px 0 70px; }
   .variety, .form { padding: 26px; }

@@ -149,6 +149,69 @@
     });
   }
 
+  /* ---------- season journey: colour, ripeness and the cut follow the scroll ---------- */
+
+  const smooth = (t) => t * t * (3 - 2 * t);
+  const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const mix = (a, b, t) => {
+    const A = hex(a), B = hex(b);
+    return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(',')})`;
+  };
+  // `hold` keeps a value steady near each stage so it changes in the gap between panels
+  const colorAt = (frames, s, hold = 0) => {
+    const i = Math.min(Math.floor(s), frames.length - 2);
+    return mix(frames[i], frames[i + 1], smooth(clamp((s - i - hold) / (1 - 2 * hold))));
+  };
+
+  // stages: 0 intro, 1 April, 2 May, 3 late May, 4 June
+  const KEY = {
+    bg:    ['#0C1D15', '#12301C', '#2A4A1E', '#4F5A1F', '#F4EFE2'],
+    ink:   ['#F4EFE2', '#F4EFE2', '#F4EFE2', '#F4EFE2', '#0C1D15'],
+    skinA: ['#A9CF45', '#A9CF45', '#CBD65A', '#EEDD70', '#FFE98A'],
+    skinB: ['#4E8A1E', '#4E8A1E', '#86AD35', '#D2B23A', '#EE8A1E'],
+  };
+
+  const journey = $('#season');
+  const panels = $$('.panel', journey);
+  const jMango = $('#jMango');
+  const ghost = $('#ghost');
+  const cutRect = $('#jCutRect');
+  const knife = $('#jKnife');
+  const stageTarget = () =>
+    clamp((scrollY - journey.offsetTop) / (journey.offsetHeight - innerHeight)) * (panels.length - 1);
+  let stage = stageTarget();
+
+  function paintJourney() {
+    const r = journey.getBoundingClientRect();
+    if (r.bottom < -100 || r.top > innerHeight + 100) return;
+    const s = stage;
+    journey.style.setProperty('--j-bg', colorAt(KEY.bg, s, 0.22));
+    journey.style.setProperty('--j-ink', colorAt(KEY.ink, s, 0.22));
+    journey.style.setProperty('--skin-a', colorAt(KEY.skinA, s));
+    journey.style.setProperty('--skin-b', colorAt(KEY.skinB, s));
+
+    const scale = 0.84 + 0.16 * clamp(s / 3);
+    jMango.style.transform = `translate3d(${(px * 22).toFixed(1)}px, 0, 0) rotate(${(-6 + s * 2 + px * 6).toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+    ghost.style.transform = `translate3d(${(-px * 30 - s * 40).toFixed(1)}px, 0, 0)`;
+
+    // the knife passes left to right and leaves the cut face behind it
+    const cut = smooth(clamp((s - 3.4) / 0.5));
+    const x = (cut * 400).toFixed(1);
+    cutRect.setAttribute('width', x);
+    knife.setAttribute('x1', x);
+    knife.setAttribute('x2', x);
+    knife.setAttribute('opacity', cut > 0.01 && cut < 0.99 ? 0.9 : 0);
+
+    // panels fade and drift as they pass the middle of the screen
+    const mid = innerHeight / 2;
+    for (const p of panels) {
+      const b = p.getBoundingClientRect();
+      const d = (b.top + b.height / 2 - mid) / innerHeight;
+      p.style.opacity = clamp(1.7 - Math.abs(d) * 3).toFixed(3);
+      p.style.transform = reduced ? '' : `translate3d(0, ${(d * 44).toFixed(1)}px, 0)`;
+    }
+  }
+
   /* ---------- variety cards lean toward the pointer ---------- */
 
   if (!reduced && matchMedia('(hover: hover)').matches) {
@@ -178,7 +241,10 @@
     velocity += (scrollY - prevY - velocity) * 0.2;
     prevY = scrollY;
 
+    stage += (stageTarget() - stage) * k;
+
     paintHeader();
+    paintJourney();
     if (!reduced) {
       paintHero();
       paintOrchard();
@@ -259,13 +325,13 @@
       `Name: ${data.name}`,
       `Company: ${data.company || '-'}`,
       `Email: ${data.email}`,
-      `Destination country: ${data.country}`,
+      `Destination: ${data.country}`,
       `Variety: ${data.variety}`,
       `Estimated quantity (kg): ${data.quantity || '-'}`,
       '',
       data.message || '',
     ].join('\n');
-    location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent('Export enquiry: ' + data.variety)}&body=${encodeURIComponent(body)}`;
+    location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent('Mango enquiry: ' + data.variety)}&body=${encodeURIComponent(body)}`;
     status.textContent = 'Your email app should now open with the enquiry ready to send.';
   });
 })();
