@@ -1,6 +1,6 @@
-# Aam
+# Anga Orchards
 
-A one-page site about the Indian mango season. A mango hangs on the page and ripens as you scroll: green in April, gold by June, then cut open. Below it, a season chart of eight varieties and a list of ways to eat them.
+Website for Anga Orchards, grower and exporter of Jardalu and Dudhiya Malda mangoes from Bhagalpur, Bihar.
 
 Plain HTML, CSS and JavaScript. No build step and no dependencies.
 
@@ -12,10 +12,15 @@ Open `index.html` in a browser, or serve the folder:
 python3 -m http.server 8000
 ```
 
-Then visit http://localhost:8000.
+## Before going live
+
+- Set `CONTACT.email` and `CONTACT.whatsapp` at the top of `main.js`. Until an email is set, the enquiry form validates but sends nothing.
+- Replace every bracketed placeholder in `index.html` (search for `class="todo"`): grade spec, pack-house, airport, packing, MOQ, terms, payment, IEC, RCMC, FSSAI, GI user number, legal entity.
+- The orchard and crate pictures are illustrations standing in for photos. Swap the two SVGs in the `orchard-art` block for `<img>` tags when photos are ready.
 
 ## Files
 
-- `index.html` holds the markup and the mango, drawn as inline SVG
-- `styles.css` holds layout, type and the looping animations
-- `main.js` drives the scroll-linked ripening, the variety picker and the marquee
+- `index.html` holds the markup and inline SVG artwork
+- `styles.css` holds the design tokens, layout and looping animations
+- `main.js` drives the scroll and pointer motion, the marquee and the enquiry form
+- `favicon.svg` is the logo mark on the app-icon tile

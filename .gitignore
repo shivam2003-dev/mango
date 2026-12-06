@@ -1,1 +1,4 @@
 .DS_Store
+# design sources, kept local
+*.zip
+Logo*.png
